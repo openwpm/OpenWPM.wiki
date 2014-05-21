@@ -8,3 +8,5 @@ For these studies to be truly large-scale and repeatable, creating an automated 
 
 **OpenWPM**, a flexible, stable, scalable and general web measurement platform, is our solution to this infrastructure vacuum. This tutorial shows how to get started with OpenWPM, gives an overview of its general functionality and lists some key engineering challenges which are still being solved. We hope that this tool will enable other researchers to perform WPM studies and welcome future collaboration.
 
+## Resources
+[Setting up OpenWPM](https://github.com/citp/OpenWPM-dev/wiki/Setting-Up-OpenWPM)
