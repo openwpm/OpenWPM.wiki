@@ -31,3 +31,7 @@ where `<db_location>` is the absolute path of the folder in which you want to du
 Additional platform option flags are contained within `run_simple_crawl.py` and will be displayed when running this program without any arguments. Essentially, this crawl file instantiates an instance of the platform and calls its page visiting function. More details of this high-level infrastructure are contained in the next section:
 
 [Task Manager](https://github.com/citp/OpenWPM-dev/wiki/Task-Manager)
+
+All set up and ready to go? See a more in-depth demo here:
+
+[Platform Demo](https://github.com/citp/OpenWPM-dev/wiki/Platform-Demo)
