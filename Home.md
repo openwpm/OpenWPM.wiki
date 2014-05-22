@@ -9,4 +9,9 @@ For these studies to be truly large-scale and repeatable, creating an automated 
 **OpenWPM**, a flexible, stable, scalable and general web measurement platform, is our solution to this infrastructure vacuum. This tutorial shows how to get started with OpenWPM, gives an overview of its general functionality and lists some key engineering challenges which are still being solved. We hope that this tool will enable other researchers to perform WPM studies and welcome future collaboration.
 
 ## Resources
-[Setting up OpenWPM](https://github.com/citp/OpenWPM-dev/wiki/Setting-Up-OpenWPM)
+* [Setting up OpenWPM](https://github.com/citp/OpenWPM-dev/wiki/Setting-Up-OpenWPM)
+* [Task Manager Overview](https://github.com/citp/OpenWPM-dev/wiki/Task-Manager)
+* [Browser Managers Overview](https://github.com/citp/OpenWPM-dev/wiki/Browser-Managers)
+* [Data Aggregator Overview](https://github.com/citp/OpenWPM-dev/wiki/Data-Aggregator)
+* [Advanced Features and Future Work](https://github.com/citp/OpenWPM-dev/wiki/Advanced-Features-Future-Work)
+* [Platform Demo](https://github.com/citp/OpenWPM-dev/wiki/Platform-Demo)
