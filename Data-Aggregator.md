@@ -18,6 +18,6 @@ The full schema for the platform's output is contained in `automation/schema.sql
 * **localStorage**: scope, value
 * **crawl history**: commands, command arguments, success statuses, timestamps
 
-We have now covered the high-level view of the WPM platform. The next section will cover some of the more advanced features we incorporated based on the work of other researchers:
+We have now covered the high-level view of the WPM platform. The next section will cover some of the more advanced features we incorporated based on the work of other researchers as well some areas for future work:
 
 [Advanced Features and Future Work](https://github.com/citp/OpenWPM-dev/wiki/Advanced-Features-Future-Work)
