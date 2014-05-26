@@ -27,10 +27,7 @@ db_name = 'openwpm_demo.sqlite'
 # Launches two (non-headless) Firefox instances which log data using mitmproxy
 # Commands time out by default after 60 seconds
 manager = TaskManager.TaskManager(db_loc, db_name, browser='firefox', timeout=60,
-                                  headless=False, proxy=True, num_browsers = 2)
-
-# Wait for user input to begin the crawl
-raw_input("Press ENTER to continue...")
+                                  headless=False, proxy=True, num_browsers = 2
 
 # Visits the sites with both browsers simultaneously, 5 seconds between visits
 for site in sites:
