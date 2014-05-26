@@ -70,7 +70,7 @@ def jiggle_mouse(webdriver, number_wiggles):
         y = random.randrange(0, 500)
         action = ActionChains(webdriver)
         action.move_by_offset(x, y)
-        action.perform
+        action.perform()
 ````
 
 In this case, ```webdriver``` is the Selenium webdriver contained within the Browser Manager. Finally, we need want to add in a hook for this function to be called. To do so, we add in a new branch condition in ```automation/Commands/command_executor.py``` within the ```execute_command``` function. In particular, this function takes in a tuple in which the first argument will be the alias of the higher-level command (in this case ```'JIGGLE_MOUSE'```). The new condition will simply call our newly-defined function as follows:
