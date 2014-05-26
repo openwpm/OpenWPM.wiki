@@ -47,9 +47,42 @@ Generally, measurement crawls should be able to be run using scripts with length
 
 will cause the browsers to be driven in a different way. For instance, setting ```index``` to ```None``` will cause the browsers to visit the site in a first-come, first-serve manner.
 
-## Adding a new module
+## Adding a new command
 
-TODO: jiggle mouse example
+The OpenWPM platform already contains support for limited anti-bot detection through means such as randomly jiggling the mouse. However, suppose that we want to add a top-level command to cause a browser jiggle the mouse some number of times. The following demo illustrates how to add in a command assuming the Browser Manager contains a wrapper around Selenium instances.
+
+First, in ```automation/TaskManager.py```, we need to add a new high-level command to the end of the file as follows
+
+````python
+def jiggle_mouse(self, num_jiggles, index=None, overwrite_timeout=None):
+    self.distribute_command(('JIGGLE_MOUSE', num_jiggles), index, overwrite_timeout)
+````
+
+For any new command, we need to include the optional ```index``` argument to define which browsers receive the command as well as the ```overwrite_timeout``` command to allow users to enable a command to execute with a timeout different than the default input into the TaskManager constructor.
+
+In this case, ```num_jiggles``` is the number of times we want the mouse to move. Within the command itself, we pass the Browser Managers command tuples in which the 0th argument is an alias for the command (in this case ```'JIGGLE_MOUSE'```) and the other arguments are the arguments for the command.
+
+We next need to actually define the mouse jiggling command. For now, let's add it as another command in the ```automation/Commands/browser_commands.py``` file but, depending on the circumstances, we may want to add it to another module in practice. The necessary code is below:
+
+````python
+from selenium.webdriver.common.action_chains import ActionChains
+
+def jiggle_mouse(webdriver, number_wiggles):
+    for i in xrange(0, number_wiggles):
+        x = random.randrange(0, 500)
+        y = random.randrange(0, 500)
+        action = ActionChains(webdriver)
+        action.move_by_offset(x, y)
+        action.perform
+````
+
+In this case, ```webdriver``` is the Selenium webdriver contained within the Browser Manager. Finally, we need want to add in a hook for this function to be called. To do so, we add in a new branch condition in ```automation/Commands/command_executor.py``` within the ```execute_command``` function. In particular, this function takes in a tuple in which the first argument will be the alias of the higher-level command (in this case ```'JIGGLE_MOUSE'```). The new condition will simply call our newly-defined function as follows:
+
+```python
+if command[0] == 'JIGGLE_MOUSE':
+    browser_commands.jiggle_mouse(webdriver, command[1])
+````
+
 
 ## Running a simple analysis
 
