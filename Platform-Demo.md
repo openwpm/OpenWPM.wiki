@@ -20,13 +20,12 @@ sites = ['http://www.example.com',
          'https://citp.princeton.edu/']
 
 # Creates a temporary directory, where we will save the crawl DB
-db_loc  = tempfile.mkdtemp() + '/'
-db_name = 'openwpm_demo.sqlite'
+db_loc  = tempfile.mkdtemp() + '/openwpm_demo.sqlite'
 
 # Instantiates the measurement platform
 # Launches two (non-headless) Firefox instances which log data using mitmproxy
 # Commands time out by default after 60 seconds
-manager = TaskManager.TaskManager(db_loc, db_name, browser='firefox', timeout=60,
+manager = TaskManager.TaskManager(db_loc, browser='firefox', timeout=60,
                                   headless=False, proxy=True, num_browsers = 2
 
 # Visits the sites with both browsers simultaneously, 5 seconds between visits
