@@ -12,9 +12,9 @@ All automation code is contained within the `automation` folder; the Task Manage
 
 Task Managers can be instantiated in the following way:
 
-`manager = TaskManager.TaskManager(<db_location>, <db_name>)`
+`manager = TaskManager.TaskManager(<db_path>)`
 
-such that, `<db_location>` is the absolute path of the crawl database and `<db_name>` is the name of the database. However, the power of the platform is from the variety of its optional parameters, which are listed below:
+such that, `<db_path>` is the absolute path to the output database (even if this database does not yet exist). However, the power of the platform is from the variety of its optional parameters, which are listed below:
 
 * `description`: user-input description of the given crawl, logged in the crawl database primarily so that experiments can keep track of different crawls (can take a string value or None)
 * `num_browsers`: number of browser instances the Task Manager should create and manage (takes an integer value)
