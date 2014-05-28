@@ -6,13 +6,15 @@ In this section, we present three basic development demos for working on the Ope
 
 ## Running a simple crawl
 
-The script below causes two browsers to crawl over a set of sites in lockstep. The two platform-specific tasks are instantiating the OpenWPM platform and ordering it to visit the given sites. 
+The script below causes three browsers to crawl over a set of sites in lockstep. The two platform-specific tasks are instantiating the OpenWPM platform and ordering it to visit the given sites. 
 
 ````python
 from automation import TaskManager
 import tempfile
 import time
 import os
+import copy
+import json
 
 # The list of sites that we wish to crawl
 sites = ['http://www.example.com',
@@ -22,11 +24,17 @@ sites = ['http://www.example.com',
 # Creates a temporary directory, where we will save the crawl DB
 db_loc  = tempfile.mkdtemp() + '/openwpm_demo.sqlite'
 
+# Loads the preferences from the default JSON folder (assuming demo script in OpenWPM's main folder)
+fp = open(os.path.join(os.path.dirname(__file__), 'automation/default_settings.json'))
+preferences = json.load(fp)
+fp.close()
+
+browser_params = [copy.deepcopy(preferences) for i in xrange(0, 3)]
+
 # Instantiates the measurement platform
 # Launches two (non-headless) Firefox instances which log data using mitmproxy
 # Commands time out by default after 60 seconds
-manager = TaskManager.TaskManager(db_loc, browser='firefox', timeout=60,
-                                  headless=False, proxy=True, num_browsers = 2
+manager = TaskManager.TaskManager(db_loc, browser_params, 3)
 
 # Visits the sites with both browsers simultaneously, 5 seconds between visits
 for site in sites:
@@ -37,11 +45,13 @@ for site in sites:
 manager.close()
 ````
 
-Generally, measurement crawls should be able to be run using scripts with lengths on the order of the one above. Even within this short script, there are several different options that a user can change. A few variations on the measurement include running the browsers in headless mode or running the crawl with more browser instances. Additionally, changing the line
+Generally, measurement crawls should be able to be run using scripts with lengths on the order of the one above. Even within this short script, there are several different options that a user can change. For instance, changing the line
 
 ```manager.get(site, index='**')```
 
 will cause the browsers to be driven in a different way. For instance, setting ```index``` to ```None``` will cause the browsers to visit the site in a first-come, first-serve manner.
+
+More importantly, users can modify the individual browser parameter dictionaries individually so that, for instance, certain browsers can run headless while others do not. An **important subtlety** to this instantiation is, as above, if the browser parameters dictionaries are copied from a single dictionary, these copies should be deep copies. Otherwise, changing an element in one dictionary will change the values in all the dictionaries (which are just pointers to the original dictionary) - a highly undesirable behavior.
 
 ## Adding a new command
 
