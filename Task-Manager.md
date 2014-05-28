@@ -12,11 +12,16 @@ All automation code is contained within the `automation` folder; the Task Manage
 
 Task Managers can be instantiated in the following way:
 
-`manager = TaskManager.TaskManager(<db_path>)`
+`manager = TaskManager.TaskManager(<db_path>, <browser_params>, <num_browsers>)`
 
-such that, `<db_path>` is the absolute path to the output database (even if this database does not yet exist). However, the power of the platform is from the variety of its optional parameters, which are listed below:
+such that, `<db_path>` is the absolute path to the output database (even if this database does not yet exist), `<browser_params>` is a list of dictionaries where each dictionary represents the parameters set for a given browser and `<num_browsers>` is the number of browsers to be instantiated.
 
-* `description`: user-input description of the given crawl, logged in the crawl database primarily so that experiments can keep track of different crawls (can take a string value or None)
+`<task_description>` is an optional string that can be used to describe the crawl associated with a given Task Manager instance. This description is useful for record-keeping for longer studies. 
+
+
+However, the power of the platform is from the variety of parameters passed in through the `<browser_params>` dictionaries. We have provided a JSON-encoded dictionary at `automation/default_settings.json`. Their meanings are contained below:
+
+* 
 * `num_browsers`: number of browser instances the Task Manager should create and manage (takes an integer value)
 * `browser`: the type of browser that the Task Manager should create ('firefox' is the primary option but 'chrome' has some support as well)
 * `headless`: indicates whether the browsers should be run in headless mode, a useful option for virtual machines (takes a boolean value)
