@@ -1,7 +1,5 @@
 [Go To Wiki Home](https://github.com/citp/OpenWPM-dev/wiki)
 
-## Advanced Features
-
 A few advanced features currently supported by the infrastructure are:
 
 * Bot detection mitigation when visiting sites through random mouse moves and screen scrolls
