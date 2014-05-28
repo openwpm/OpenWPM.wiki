@@ -13,5 +13,6 @@ For these studies to be truly large-scale and repeatable, creating an automated 
 * [Task Manager Overview](https://github.com/citp/OpenWPM-dev/wiki/Task-Manager)
 * [Browser Managers Overview](https://github.com/citp/OpenWPM-dev/wiki/Browser-Managers)
 * [Data Aggregator Overview](https://github.com/citp/OpenWPM-dev/wiki/Data-Aggregator)
-* [Advanced Features and Future Work](https://github.com/citp/OpenWPM-dev/wiki/Advanced-Features-Future-Work)
+* [Advanced Features](https://github.com/citp/OpenWPM-dev/wiki/Advanced-Features)
 * [Platform Demo](https://github.com/citp/OpenWPM-dev/wiki/Platform-Demo)
+* [Future Work](https://github.com/citp/OpenWPM-dev/wiki/Future-Work)
