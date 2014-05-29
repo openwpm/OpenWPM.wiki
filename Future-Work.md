@@ -4,6 +4,7 @@ There are several features that are currently unsupported, but that we see as th
 
 * Expanding the socket communication interface to enable a fully distributed infrastructure
 * Leveraging tools such as iMacro to enable better login coverage
+* Add support for distinguishing between hard and soft commands fails (i.e. crashes vs. timeouts during more complex commands)
 
 ## Long Term Goals
 
@@ -18,3 +19,6 @@ The infrastructure is in dire need of proper error logging. Many errors are prin
 
 ### Machine learning for button detection, clicking and form filling
 Regular expression based parsing has limited success and requires a lot of development time, debugging time, and upkeep. A simple classifier for detecting login buttons, forms, etc could be very useful and could make use of the simpler methods we currently have for training data.
+
+### Action chains
+Running sequences of command synchronously with many browsers may be slow due to the fact that all browsers must be finished with a single command before beginning a new one. Furthermore, end users may only care that sequences of commands are executed in synchronization, considering synchronization of individual commands to be a lesser concern. One solution to this problem would be support for action chains in which an end user can pass the platform sequences of commands to be treated as a single command for the purposes of synchronization.
