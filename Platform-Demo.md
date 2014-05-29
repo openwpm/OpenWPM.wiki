@@ -54,6 +54,10 @@ will cause the browsers to be driven in a different way. For instance, setting `
 
 More importantly, users can modify the individual browser parameter dictionaries individually so that, for instance, certain browsers can run headless while others do not. An **important subtlety** to this instantiation is, as above, if the browser parameters dictionaries are copied from a single dictionary, these copies should be deep copies. Otherwise, changing an element in one dictionary will change the values in all the dictionaries (which are just pointers to the original dictionary) - a highly undesirable behavior.
 
+We performed the deep copy in the code above to enable the end-user to easily practice modifying specific browser parameters independently. However, since the above example simply copies the same browser preference dictionary three times, the Task Manager constructor could instead be written as 
+
+`manager = TaskManager.TaskManager(db_loc, preferences, 3)`
+
 ## Adding a new command
 
 The OpenWPM platform already contains support for limited anti-bot detection through means such as randomly jiggling the mouse. However, suppose that we want to add a top-level command to cause a browser jiggle the mouse some number of times. The following demo illustrates how to add in a command assuming the Browser Manager contains a wrapper around Selenium instances.
