@@ -31,6 +31,7 @@ However, the power of the platform is from the variety of parameters passed in t
 * `timeout`: sets the default time (in seconds) for Task Manager commands to be executed before restarting a browser instance
 * `profile_tar`: provides the absolute path of a tar file to be loaded which contains a Firefox profile and browser settings (takes a string value or None if no loading is desired)
 * `random_attributes`: indicates whether the browser should be set with random attributes in an attempt to avoid browser fingerprinting (takes a boolean value)
+* `bot_mitigation`: indicates whether the platform should enable bot-mitigation techniques such as random mouse movements and window scrolling (takes a boolean value)
 
 One useful feature of the platform leverages the `<num_browsers>` parameters. Typically, this parameter is used to verify that the number of preference dictionaries in the list `<browser_params>` is correct. However, if a user passes in a single preference dictionary, the platform will internally create `<num_browsers>` browser instances, each using this preference dictionary.
 
