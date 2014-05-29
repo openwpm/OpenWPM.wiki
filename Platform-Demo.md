@@ -121,3 +121,7 @@ print list(fp_sites)
 ````
 
 The variety of data stored in OpenWPM databases (assuming all logging settings are on) allows the above script to easily be expanded into a larger study. For instance, one step would be to see which parties are the recipients of the email address. Do these recipients later place cookies containing the email? Besides the site on which the original email leak was made, on which other first parties do these recipients appear as a third party? All of these questions are answerable through OpenWPM database instances.
+
+Interested on collaborating on OpenWPM? See the next section outlining a development roadmap for the project 
+
+[Future](https://github.com/citp/OpenWPM-dev/wiki/Future-Work)
