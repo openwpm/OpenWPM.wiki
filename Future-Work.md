@@ -9,6 +9,7 @@ There are several features that are currently unsupported, but that we see as th
 * Expanding the socket communication interface to enable a fully distributed infrastructure
 * Leveraging tools such as iMacro to enable better login coverage
 * Add support for distinguishing between hard and soft commands fails (i.e. crashes vs. timeouts during more complex commands)
+* Leuven optimizations
 
 ## Long Term Goals
 
