@@ -10,6 +10,7 @@ There are several features that are currently unsupported, but that we see as th
 * Leveraging tools such as iMacro to enable better login coverage
 * Add support for distinguishing between hard and soft commands fails (i.e. crashes vs. timeouts during more complex commands)
 * Leuven optimizations
+* Gracefully kill on Control-C - use daemon threads.
 
 ## Long Term Goals
 
