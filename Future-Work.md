@@ -11,6 +11,7 @@ There are several features that are currently unsupported, but that we see as th
 * Add support for distinguishing between hard and soft commands fails (i.e. crashes vs. timeouts during more complex commands)
 * Leuven optimizations
 * Gracefully kill on Control-C - use daemon threads.
+* Enable the enumeration of plugins in addition to extensions
 
 ## Long Term Goals
 
