@@ -1,4 +1,4 @@
-[Go To Wiki Home](https://github.com/citp/OpenWPM-dev/wiki)
+[Go To Wiki Home](https://github.com/citp/OpenWPM/wiki)
 
 ## Overview
 
@@ -16,4 +16,4 @@ Throughout the course of a measurement, the Browser Managers' commands (along wi
 
 This third and final module of the platform will be described in the next section:
 
-[Data Aggregator](https://github.com/citp/OpenWPM-dev/wiki/Data-Aggregator)
+[Data Aggregator](https://github.com/citp/OpenWPM/wiki/Data-Aggregator)
