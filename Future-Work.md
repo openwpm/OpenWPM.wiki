@@ -1,4 +1,4 @@
-[Go To Wiki Home](https://github.com/citp/OpenWPM-dev/wiki)
+[Go To Wiki Home](https://github.com/citp/OpenWPM/wiki)
 
 ## Overview
 
@@ -9,8 +9,7 @@ There are several features that are currently unsupported, but that we see as th
 * Expanding the socket communication interface to enable a fully distributed infrastructure
 * Leveraging tools such as iMacro to enable better login coverage
 * Add support for distinguishing between hard and soft commands fails (i.e. crashes vs. timeouts during more complex commands)
-* Leuven optimizations
-* Gracefully kill on Control-C - use daemon threads.
+* Browser optimizations
 * Enable the enumeration of plugins in addition to extensions
 
 ## Long Term Goals
