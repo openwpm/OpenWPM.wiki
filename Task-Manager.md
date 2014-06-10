@@ -1,4 +1,4 @@
-[Go To Wiki Home](https://github.com/citp/OpenWPM-dev/wiki)
+[Go To Wiki Home](https://github.com/citp/OpenWPM/wiki)
 
 ## Overview
 
@@ -61,7 +61,7 @@ To add a new command, hooks for this command must be added in the following plac
 
 More details about the Browser Managers, which actually execute the commands, are contained in the next section:
 
-[Browser Managers](https://github.com/citp/OpenWPM-dev/wiki/Browser-Managers)
+[Browser Managers](https://github.com/citp/OpenWPM/wiki/Browser-Managers)
 
 
   
