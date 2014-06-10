@@ -1,4 +1,4 @@
-[Go To Wiki Home](https://github.com/citp/OpenWPM-dev/wiki)
+[Go To Wiki Home](https://github.com/citp/OpenWPM/wiki)
 
 ## Overview
 
@@ -124,4 +124,4 @@ The variety of data stored in OpenWPM databases (assuming all logging settings a
 
 Interested on collaborating on OpenWPM? See the next section outlining a development roadmap for the project 
 
-[Future Work](https://github.com/citp/OpenWPM-dev/wiki/Future-Work)
+[Future Work](https://github.com/citp/OpenWPM/wiki/Future-Work)
