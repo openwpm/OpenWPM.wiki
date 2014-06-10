@@ -1,4 +1,4 @@
-[Go To Wiki Home](https://github.com/citp/OpenWPM-dev/wiki)
+[Go To Wiki Home](https://github.com/citp/OpenWPM/wiki)
 
 A few advanced features currently supported by the infrastructure are:
 
@@ -8,4 +8,4 @@ A few advanced features currently supported by the infrastructure are:
 
 Finish the overview of the WPM platform with the demo below:
 
-[Platform Demo](https://github.com/citp/OpenWPM-dev/wiki/Platform-Demo)
+[Platform Demo](https://github.com/citp/OpenWPM/wiki/Platform-Demo)
