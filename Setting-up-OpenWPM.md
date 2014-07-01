@@ -8,7 +8,7 @@ Currently, OpenWPM has primarily been written and tested on Ubuntu machines. The
 
 `sudo pip install pyvirtualdisplay beautifulsoup4 selenium netlib pyasn1 PyOPenSSL mitmproxy python-dateutil tld pyamf`
 
-`git clone https://github.com/citp/OpenWPM-dev/`
+`git clone https://github.com/citp/OpenWPM/`
 
 If you need Flash on Ubuntu 14.04 64-bit Amazon EC2 instances, run the following commands:
 
