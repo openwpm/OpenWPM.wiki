@@ -1,6 +1,20 @@
 [Go To Wiki Home](https://github.com/citp/OpenWPM/wiki)
 
-## Installation and Dependencies
+## Virtual Machines
+
+OpenWPM is developed and deployed almost exclusively on Ubuntu machines. As such, we provide two Ubuntu 14.04 64-bit VM options in addition to instructions for a manual install on your personal machine. Both VMs are version 0.1.1 of OpenWPM, so we recommend running `git pull origin master` to get a newer version if necessary.
+
+### Amazon EC2 AMI
+Image: [Public ami-2862a640](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#LaunchInstanceWizard:ami=ami-2862a640)
+
+We recommend running on an m3.medium EC2 instance. Note that you will need an EC2 account and will be charged while using the VM if you decide to go this route. Be sure to terminate your instance of the VM when finished.
+
+### VirtualBox 
+Image: [OpenWPM-0.1.1.ova](http://www.cs.princeton.edu/~ste/openwpm/OpenWPM-0.1.1.ova)
+
+Instructions for import are available [here](http://www.virtualbox.org/manual/ch01.html#ovf)
+
+## Manual Installation and Dependencies
 
 Currently, OpenWPM has primarily been written and tested on Ubuntu machines. The following sets of commands should enable it to run on a clean install of Ubuntu.
 
