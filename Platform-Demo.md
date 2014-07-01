@@ -58,6 +58,10 @@ We performed the deep copy in the code above to enable the end-user to easily pr
 
 `manager = TaskManager.TaskManager(db_loc, preferences, 3)`
 
+We also provide a simple method to load the deep-copied dictionaries without having to read the json file directly. Simply run the following line to return an array of deep-copied dictionaries.
+
+`browser_params = TaskManager.load_default_params(num_browsers = 1)`
+
 ## Adding a new command
 
 The OpenWPM platform already contains support for limited anti-bot detection through means such as randomly jiggling the mouse. However, suppose that we want to add a top-level command to cause a browser jiggle the mouse some number of times. The following demo illustrates how to add in a command assuming the Browser Manager contains a wrapper around Selenium instances.
