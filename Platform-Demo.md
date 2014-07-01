@@ -18,7 +18,7 @@ import json
 
 # The list of sites that we wish to crawl
 sites = ['http://www.example.com',
-         'https://cs.princeton.edu',
+         'https://princeton.edu',
          'https://citp.princeton.edu/']
 
 # Creates a temporary directory, where we will save the crawl DB
