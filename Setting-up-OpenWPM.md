@@ -18,6 +18,8 @@ Instructions for import are available [here](http://www.virtualbox.org/manual/ch
 
 Currently, OpenWPM has primarily been written and tested on Ubuntu machines. The following sets of commands should enable it to run on a clean install of Ubuntu.
 
+`sudo apt-get update`
+
 `sudo apt-get install htop git firefox python-dev python-pip libxml2-dev libxslt-dev libffi-dev libssl-dev build-essential xvfb`
 
 `sudo pip install pyvirtualdisplay beautifulsoup4 selenium netlib pyasn1 PyOPenSSL mitmproxy python-dateutil tld pyamf`
