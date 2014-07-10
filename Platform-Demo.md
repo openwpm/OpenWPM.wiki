@@ -24,11 +24,8 @@ sites = ['http://www.example.com',
 # Creates a temporary directory, where we will save the crawl DB
 db_loc  = tempfile.mkdtemp() + '/openwpm_demo.sqlite'
 
-# Loads the preferences from the default JSON folder
-# assumes this demo script is located in OpenWPM's main folder
-fp = open(os.path.join(os.path.dirname(__file__), 'automation/default_settings.json'))
-preferences = json.load(fp)
-fp.close()
+preferences = TaskManager.load_default_params()
+
 
 browser_params = [copy.deepcopy(preferences) for i in xrange(0, 3)]
 
