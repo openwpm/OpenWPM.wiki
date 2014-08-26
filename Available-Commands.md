@@ -4,6 +4,17 @@ There are a number of commands that can be sent to the TaskManager.
 
 Using `manager.get(URL)` will load `URL` in a tab. The cookies, flash_cookies, http_request, http_response, and localStorage tables will be modified in the database.
 
+## dump_storage_vectors
+Calling `manager.dump_storage_vectors(URL, start_time = X)` will read the supported local storage locations (currently the browser's cookies and flash storage) and save any changes to the state following time `X`. The following example is a typical usage of this function:
+```python
+strt_tm = time.time()
+manager.get(URL)
+manager.dump_storage_vectors(URL, strt_tm)
+```
+
+## dump_profile
+Calling `manager.dump_profile(dump_folder, closer_webdriver=False)` saves the browsers local state as a gzipped tar into `dump_folder`. If `close_webdriver` is set to `True`, the manager will close the webdriver so all browser data syncs to disk before copying. You will likely want to use with command with `close_webdriver = True` when saving that state at the end of a crawl.
+
 ## extract_links
 
 Calling `manager.extract_links` will extract the links from `<a>` tags on the current page and save them to the `links_found` table. This can be used to find all the links on a page navigated to using [get](#get).  
