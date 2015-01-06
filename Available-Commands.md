@@ -4,6 +4,10 @@ There are a number of commands that can be sent to the TaskManager.
 
 Using `manager.get(URL)` will load `URL` in a tab. The cookies, flash_cookies, http_request, http_response, and localStorage tables will be modified in the database.
 
+## browse
+
+Using `manager.browse(URL, num_links)` will load `URL` in a tab as `manager.get()` would. Once loaded, the browser will visit `num_links`, returning back to the homepage after each link. This may require a longer timeout, especially when used with bot detection mitigation. NOTE: all records in the database will have `top_url` set to `URL`, even for resources requested during visits to sub-links on the page. For example, some `http requests` may be labelled as coming from `http://www.yahoo.com` when they are actually from `http://www.yahoo.com/news/` after a homepage link was clicked.
+
 ## dump_storage_vectors
 Calling `manager.dump_storage_vectors(URL, start_time = X)` will read the supported local storage locations (currently the browser's cookies and flash storage) and save any changes to the state following time `X`. The following example is a typical usage of this function:
 ```python
