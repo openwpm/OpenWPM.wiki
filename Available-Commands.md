@@ -6,7 +6,7 @@ Using `manager.get(URL)` will load `URL` in a tab. The cookies, flash_cookies, h
 
 ## browse
 
-Using `manager.browse(URL, num_links)` will load `URL` in a tab as `manager.get()` would. Once loaded, the browser will visit `num_links`, returning back to the homepage after each link. All links selected will be from the same hostname as `URL`. This may require a longer timeout, especially when used with bot detection mitigation. 
+Using `manager.browse(URL, num_links)` will load `URL` in a tab as `manager.get()` would. Once loaded, the browser will visit `num_links`, returning back to the homepage after each link. All links selected will be from the same hostname as `URL`. This may require a longer timeout, especially when used with [bot detection mitigation](https://github.com/citp/OpenWPM/wiki/Advanced-Features/). 
 
 **NOTE**: All records in the database will have `top_url` set to `URL`, even for resources requested during visits to sub-links on the page. For example, some `http requests` may be labeled as coming from `http://www.yahoo.com` when they are actually from `http://www.yahoo.com/news/` after a homepage link was clicked.
 
