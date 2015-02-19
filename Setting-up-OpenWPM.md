@@ -12,6 +12,10 @@ We recommend running on an m3.medium EC2 instance. Note that you will need an EC
 ### VirtualBox 
 Image: [OpenWPM-0.1.1.ova](http://www.cs.princeton.edu/~ste/openwpm/OpenWPM-0.1.1.ova)
 
+User: `OpenWPM`
+
+Password: `password`
+
 Instructions for import are available [here](http://www.virtualbox.org/manual/ch01.html#ovf)
 
 ## Manual Installation and Dependencies
