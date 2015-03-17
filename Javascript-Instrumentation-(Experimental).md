@@ -8,7 +8,7 @@ You can run a stand alone version of the extension using for testing using jpm a
 2. Create `profile_dir` as a directory
 3. In a separate terminal, run `python SocketInterface.py` and make note of the dummy server address
 4. In `profile_dir` create `database_settings.txt` with `host,port,crawl_id`.
-5. Run `jpm run -b /usr/bin/firefox-trunk --profile ./profile_dir/ -v`
+5. Run `jpm run -b /usr/bin/firefox --profile ./profile_dir/ -v`
 
 Once tested, you can package your changes for use with OpenWPM with `jpm xpi`.
 
