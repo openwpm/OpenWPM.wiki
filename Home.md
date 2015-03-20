@@ -24,7 +24,7 @@ Our primary technical contributions thus far are as follows:
 * Loading and saving of browser profiles for multi-crawl studies
 * Full command logging
 * Aggregation of measurement data centrally from all browsers
-* (coming soon) A browser extension interface for aggregation of data from browser extensions
+* A browser extension interface for aggregation of data from browser extensions
 
 ## Tutorial
 
