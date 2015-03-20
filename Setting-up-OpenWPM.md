@@ -42,6 +42,8 @@ If you are developing the Firefox extension and need to re-compile the xpi:
 
 `sudo apt-get install npm`
 
+`ln -s /usr/bin/nodejs /usr/bin/node` since the Ubuntu package manager names it `nodejs`
+
 `sudo npm install -g jpm@0.0.23`
 
 ## Running a Simple Measurement
