@@ -26,7 +26,7 @@ Currently, OpenWPM has primarily been written and tested on Ubuntu machines. The
 
 `sudo apt-get install htop git firefox python-dev python-pip libxml2-dev libxslt-dev libffi-dev libssl-dev build-essential xvfb`
 
-`sudo pip install pyvirtualdisplay beautifulsoup4 selenium netlib pyasn1 PyOPenSSL mitmproxy python-dateutil tld pyamf`
+`sudo pip install -U pyvirtualdisplay beautifulsoup4 selenium netlib pyasn1 PyOPenSSL mitmproxy python-dateutil tld pyamf`
 
 `git clone https://github.com/citp/OpenWPM/`
 
@@ -37,6 +37,12 @@ If you need Flash on Ubuntu 14.04 64-bit Amazon EC2 instances, run the following
 `sudo apt-get update`
 
 `sudo apt-get install adobe-flashplugin`
+
+If you are developing the Firefox extension and need to re-compile the xpi:
+
+`sudo apt-get install npm`
+
+`sudo npm install -g jpm@0.0.23`
 
 ## Running a Simple Measurement
 
