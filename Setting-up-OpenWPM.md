@@ -26,7 +26,7 @@ Currently, OpenWPM has primarily been written and tested on Ubuntu machines. The
 
 `sudo apt-get install htop git firefox python-dev python-pip libxml2-dev libxslt-dev libffi-dev libssl-dev build-essential xvfb`
 
-`sudo pip install -U pyvirtualdisplay beautifulsoup4 selenium netlib pyasn1 PyOPenSSL mitmproxy python-dateutil tld pyamf`
+`sudo pip install -U pyvirtualdisplay beautifulsoup4 selenium netlib pyasn1 PyOPenSSL mitmproxy python-dateutil tld pyamf psutil`
 
 `git clone https://github.com/citp/OpenWPM/`
 
