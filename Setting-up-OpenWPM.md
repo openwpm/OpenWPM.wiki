@@ -52,11 +52,9 @@ The most basic application of the infrastructure is to visit some set of sites a
 
 After downloading the OpenWPM code, try running the following command in the main folder.
 
-`python run_simple_crawl.py <db_location> <site_list>`
+`python demo.py`
 
-where `<db_location>` is the absolute path of the crawl database (which may not yet exist) and `<site_list>` is the absolute location of a file containing a list of sites, with one site on each line.
-
-Additional platform option flags are contained within `run_simple_crawl.py` and will be displayed when running this program without any arguments. Essentially, this crawl file instantiates an instance of the platform and calls its page visiting function. More details of this high-level infrastructure are contained in the next section:
+which will, by default, visit several pages and place a sample crawl database on your Desktop. You can configure the crawl by changing additional platform flags (per browser) in the `browser_params` list of dictionaries. You can find the available flags in `automation/default_settings.json`.
 
 [Task Manager](https://github.com/citp/OpenWPM/wiki/Task-Manager)
 
