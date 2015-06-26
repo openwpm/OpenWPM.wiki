@@ -22,13 +22,15 @@ Instructions for import are available [here](http://www.virtualbox.org/manual/ch
 
 Currently, OpenWPM has primarily been written and tested on Ubuntu machines. The following sets of commands should enable it to run on a clean install of Ubuntu.
 
-`sudo apt-get update`
-
-`sudo apt-get install htop git firefox python-dev python-pip libxml2-dev libxslt-dev libffi-dev libssl-dev build-essential xvfb`
-
-`sudo pip install -U pyvirtualdisplay beautifulsoup4 selenium netlib pyasn1 PyOPenSSL mitmproxy python-dateutil tld pyamf psutil`
-
 `git clone https://github.com/citp/OpenWPM/`
+
+`cd OpenWPM`
+
+`./install.sh`
+
+This script should use the `apt-get` repository and the `pip` repository to install the necessary packages. You may get a prompt for your password as the installs use `sudo`. You may also get a prompt that asks if you would like to install a set of packages, which you should agree to.
+
+The script will install a specific version of Selenium and Firefox which we know to work well together. This may not be the same version of Firefox that is installed on your system.
 
 If you need Flash on Ubuntu 14.04 64-bit Amazon EC2 instances, run the following commands:
 
