@@ -2,19 +2,14 @@
 
 ## Virtual Machines
 
-OpenWPM is developed and deployed almost exclusively on Ubuntu machines. As such, we provide two Ubuntu 14.04 64-bit VM options in addition to instructions for a manual install on your personal machine. Both VMs are version 0.1.1 of OpenWPM, so we recommend running `git pull origin master` to get a newer version if necessary.
-
-### Amazon EC2 AMI
-Image: [Public ami-2862a640](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#LaunchInstanceWizard:ami=ami-2862a640)
-
-We recommend running on an m3.medium EC2 instance. Note that you will need an EC2 account and will be charged while using the VM if you decide to go this route. Be sure to terminate your instance of the VM when finished.
+OpenWPM is developed and deployed almost exclusively on Ubuntu machines. As such, we provide both an Ubuntu 14.04 64-bit VM option as well as instructions for a manual install on your personal machine.
 
 ### VirtualBox 
-Image: [OpenWPM-0.1.1.ova](http://www.cs.princeton.edu/~ste/openwpm/OpenWPM-0.1.1.ova)
+Image: [OpenWPM-Demo-v0.6.0.ova](https://webtransparency.cs.princeton.edu/openwpm/OpenWPM-Demo-v0.6.0.ova)
 
-User: `OpenWPM`
+User: `openwpm`
 
-Password: `password`
+Password: `openwpm`
 
 Instructions for import are available [here](http://www.virtualbox.org/manual/ch01.html#ovf)
 
@@ -32,21 +27,7 @@ This script should use the `apt-get` repository and the `pip` repository to inst
 
 The script will install a specific version of Selenium and Firefox which we know to work well together. This may not be the same version of Firefox that is installed on your system.
 
-If you need Flash on Ubuntu 14.04 64-bit Amazon EC2 instances, run the following commands:
-
-`sudo sh -c 'echo "deb http://archive.canonical.com/ubuntu/ trusty partner" >> /etc/apt/sources.list.d/canonical_partner.list'`
-
-`sudo apt-get update`
-
-`sudo apt-get install adobe-flashplugin`
-
-If you are developing the Firefox extension and need to re-compile the xpi:
-
-`sudo apt-get install npm`
-
-`ln -s /usr/bin/nodejs /usr/bin/node` since the Ubuntu package manager names it `nodejs`
-
-`sudo npm install -g jpm@0.0.23`
+If you are developing the Firefox extension and need to re-compile the xpi install the dependencies in `install-dev.sh`.
 
 ## Running a Simple Measurement
 
