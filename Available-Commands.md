@@ -19,7 +19,7 @@ Using `cs.browse(num_links, sleep, timeout)` will load `URL` in a tab as `cs.get
 ## dump_flash_cookies
 Calling `cs.dump_flash_cookies(timeout)` will read from flash storage and save any changes to the state since the URL of the CommandSequence was first retrieved (via 'get' or 'browse').
 
-## dump_flash_cookies
+## dump_profile_cookies
 Calling `cs.dump_profile_cookies(timeout)` will read from the browser's cookie store and save any changes to the state since the URL of the CommandSequence was first retrieved (via 'get' or 'browse').
 
 
