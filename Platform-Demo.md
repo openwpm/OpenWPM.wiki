@@ -16,71 +16,79 @@ import os
 import copy
 import json
 
+NUM_BROWSERS = 3
+
 # The list of sites that we wish to crawl
 sites = ['http://www.example.com',
          'https://princeton.edu',
          'https://citp.princeton.edu/']
 
-# Creates a temporary directory, where we will save the crawl DB
-db_loc  = tempfile.mkdtemp() + '/openwpm_demo.sqlite'
+# Loads the default manager preferences and 3 copies of the default browser dictionaries
+manager_params, browser_params = TaskManager.load_default_params(NUM_BROWSERS)
 
-preferences = TaskManager.load_default_params()
+# Update browser configuration (use this for per-browser settings)
+for i in xrange(NUM_BROWSERS):
+    browser_params[i]['disable_flash'] = False #Enable flash for all three browsers
+browser_params[0]['headless'] = True #Launch only browser 0 headless
 
-
-browser_params = [copy.deepcopy(preferences) for i in xrange(0, 3)]
+# Update TaskManager configuration (use this for crawl-wide settings)
+manager_params['data_directory'] = '~/Desktop/'
+manager_params['log_directory'] = '~/Desktop/'
 
 # Instantiates the measurement platform
-# Launches two (non-headless) Firefox instances which log data using mitmproxy
 # Commands time out by default after 60 seconds
-manager = TaskManager.TaskManager(db_loc, browser_params, 3)
+manager = TaskManager.TaskManager(manager_params, browser_params)
 
-# Visits the sites with both browsers simultaneously, 5 seconds between visits
+# Visits the sites with all browsers simultaneously
 for site in sites:
-    manager.get(site, index='**') # ** = synchronized browsers
-    time.sleep(5)
+    command_sequence = CommandSequence.CommandSequence(site)
+    command_sequence.get(sleep=0, timeout=60)
+    command_sequence.dump_profile_cookies(120)
+manager.execute_command_sequence(command_sequence, index='**') # ** = synchronized browsers
 
 # Shuts down the browsers and waits for the data to finish logging
 manager.close()
 ````
 
-Generally, measurement crawls should be able to be run using scripts with lengths on the order of the one above. Even within this short script, there are several different options that a user can change. For instance, changing the line
+Generally, measurement crawls should be able to be run using scripts with lengths on the order of 100 lines of code. Even within this short script, there are several different options that a user can change. For instance, changing the line
 
-```manager.get(site, index='**')```
+```manager.execute_command_sequence(command_sequence, index='**')```
 
-will cause the browsers to be driven in a different way. For instance, setting ```index``` to ```None``` will cause the browsers to visit the site in a first-come, first-serve manner.
+will cause the browsers to be driven in a different way. Setting `index` to `None` will change from the three browsers crawling in lock-step (i.e. each browser visits the same page in a synchronized way) to crawling the sites in a first-come, first-serve manner as browsers become available (i.e. each browser visits a different site).
 
-More importantly, users can modify the individual browser parameter dictionaries individually so that, for instance, certain browsers can run headless while others do not. An **important subtlety** to this instantiation is, as above, if the browser parameters dictionaries are copied from a single dictionary, these copies should be deep copies. Otherwise, changing an element in one dictionary will change the values in all the dictionaries (which are just pointers to the original dictionary) - a highly undesirable behavior.
+More importantly, users can change the settings for task manager and individual browsers so that, for instance, certain browsers can run headless while others do not. We provide a method to read the default configuration settings into a dictionaries that can be passed to the `TaskManager` instance. Note that browser configuration is **per-browser**, so this command will return a list of dictionaries if `NUM_BROWSERS` is greater than 1.
 
-We performed the deep copy in the code above to enable the end-user to easily practice modifying specific browser parameters independently. However, since the above example simply copies the same browser preference dictionary three times, the Task Manager constructor could instead be written as 
-
-`manager = TaskManager.TaskManager(db_loc, preferences, 3)`
-
-We also provide a simple method to load the deep-copied dictionaries without having to read the json file directly. Simply run the following line to return an array of deep-copied dictionaries.
-
-`browser_params = TaskManager.load_default_params(num_browsers = 1)`
+`manager_params, browser_params = TaskManager.load_default_params(NUM_BROWSERS)`
 
 ## Adding a new command
 
-The OpenWPM platform already contains support for limited anti-bot detection through means such as randomly jiggling the mouse. However, suppose that we want to add a top-level command to cause a browser jiggle the mouse some number of times. The following demo illustrates how to add in a command assuming the Browser Manager contains a wrapper around Selenium instances.
+OpenWPM commands exist as part of a command sequence object, which allows one to string together a sequence of actions for a browser to take and deploy that sequence to the first available browser from the manager. Adding a command to a `CommandSequence` object will cause the browser to execute it immediately after the previously added command as long as the previous command does not time out or fail.
 
-First, in ```automation/TaskManager.py```, we need to add a new high-level command to the end of the file as follows
+Suppose we want to add a top-level command to cause the browser to jiggle the mouse a few times. We may want to have the browser visit a site, jiggle the mouse, and extract the links from the site. 
+
+First, let's define the command in a way that we can call it from the `TaskManager`, serialize the call information, and send it across the process boundary to the `BrowserManager` that has access to the Selenium instance. In ```automation/CommandSequence.py```, we add the following:
 
 ````python
-def jiggle_mouse(self, num_jiggles, index=None, overwrite_timeout=None):
-    self.distribute_command(('JIGGLE_MOUSE', num_jiggles), index, overwrite_timeout)
+
+def jiggle_mouse(self, num_jiggles, timeout=60):
+    """ jiggles mouse <num_jiggles> times """
+    self.total_timeout += timeout
+    if not self.contains_get_or_browse:
+        raise CommandExecutionError("No get or browse request preceding "
+                                    "the jiggle_mouse command", self)
+    command = ('JIGGLE_MOUSE',num_jiggles)
+    self.commands_with_timeout.append((command, timeout))
 ````
 
-For any new command, we need to include the optional ```index``` argument to define which browsers receive the command as well as the ```overwrite_timeout``` command to allow users to enable a command to execute with a timeout different than the default input into the TaskManager constructor.
+Notice that any arguments to the command are added both to the command sequence top-level method, and are then passed to the `command` tuple to be serialized and sent across the process boundary between the task manager and browser manager. The general format for the `command` tuple is first the internal (string) name of the function followed by the arguments to be passed to the browser manager's function (defined below). A timeout is given and set by default to 60 seconds. This is added to the overall sequence timeout. Finally, we check that the `CommandSequence` instance contains a `get` or a `browse` command prior to this command being added by checking `self.contains_get_or_browse`. This is necessary as it wouldn't make sense to have selenium jiggle the mouse before loading a page.
 
-In this case, ```num_jiggles``` is the number of times we want the mouse to move. Within the command itself, we pass the Browser Managers command tuples in which the 0th argument is an alias for the command (in this case ```'JIGGLE_MOUSE'```) and the other arguments are the arguments for the command.
-
-We next need to actually define the mouse jiggling command. For now, let's add it as another command in the ```automation/Commands/browser_commands.py``` file but, depending on the circumstances, we may want to add it to another module in practice. The necessary code is below:
+We next need to actually define the mouse jiggling command within the `BrowserManager`. Commands should be defined within the `automation/Commands/` directory. Since this is a generic browser command we'll add it to `automation/Commands/browser_commands.py`, but feel free to add a new module within `automation/Commands/` for your own custom commands
 
 ````python
 from selenium.webdriver.common.action_chains import ActionChains
 
-def jiggle_mouse(webdriver, number_wiggles):
-    for i in xrange(0, number_wiggles):
+def jiggle_mouse(webdriver, number_jiggles):
+    for i in xrange(0, number_jiggles):
         x = random.randrange(0, 500)
         y = random.randrange(0, 500)
         action = ActionChains(webdriver)
@@ -88,13 +96,25 @@ def jiggle_mouse(webdriver, number_wiggles):
         action.perform()
 ````
 
-In this case, ```webdriver``` is the Selenium webdriver contained within the Browser Manager. Finally, we need want to add in a hook for this function to be called. To do so, we add in a new branch condition in ```automation/Commands/command_executor.py``` within the ```execute_command``` function. In particular, this function takes in a tuple in which the first argument will be the alias of the higher-level command (in this case ```'JIGGLE_MOUSE'```). The new condition will simply call our newly-defined function as follows:
+Here, `webdriver` is an instance of the Selenium webdriver contained within the `BrowserManager` process. Finally, we need to add in a hook to receive the serialized `command` tuple and call the `BrowserManager` command we just defined. To do so, we add in a new branch condition in `automation/Commands/command_executor.py` within the `execute_command` function. In particular, this function takes in a tuple in which the first argument will be the alias of the higher-level command (in this case `JIGGLE_MOUSE`). The new condition will simply call our newly-defined function as follows:
 
 ```python
 if command[0] == 'JIGGLE_MOUSE':
-    browser_commands.jiggle_mouse(webdriver, command[1])
+    browser_commands.jiggle_mouse(webdriver=webdriver, number_jiggles=command[1])
 ````
 
+Finally, the command sequence given to the Task Manager to visit a site, sleep for 10 seconds, jiggle the mouse 10 times, and collect links would look like this:
+
+```python
+site = 'http://www.example.com'
+
+command_sequence = CommandSequence.CommandSequence(site)
+command_sequence.get(sleep=10)
+command_sequence.jiggle_mouse(number_jiggles=10)
+command_sequence.extract_links()
+
+manager.execute_command_sequence(command_sequence, index='**')
+```
 
 ## Running a simple analysis
 
@@ -113,7 +133,9 @@ user_email = "alice.bob@insecure.com"
 fp_sites = set()
 
 # scans through the database, checking for first parties on which the email is leaked
-for url, top_url in cur.execute('SELECT DISTINCT url, top_url FROM http_requests'):
+for url, top_url in cur.execute("SELECT DISTINCT h.url, v.site_url "
+                                "FROM http_requests as h JOIN site_visits as v ON "
+                                "h.visit_id = v.visit_id;"):
     if user_email in url and url.startswith("http:"):
         fp_sites.add(top_url)
 
@@ -121,7 +143,7 @@ for url, top_url in cur.execute('SELECT DISTINCT url, top_url FROM http_requests
 print list(fp_sites)
 ````
 
-The variety of data stored in OpenWPM databases (assuming all logging settings are on) allows the above script to easily be expanded into a larger study. For instance, one step would be to see which parties are the recipients of the email address. Do these recipients later place cookies containing the email? Besides the site on which the original email leak was made, on which other first parties do these recipients appear as a third party? All of these questions are answerable through OpenWPM database instances.
+The variety of data stored in OpenWPM databases (with all instrumentation enabled) allows the above script to easily be expanded into a larger study. For instance, one step would be to see which parties are the recipients of the email address. Do these recipients later place cookies containing the email? Besides the site on which the original email leak was made, on which other first parties do these recipients appear as a third party? All of these questions are answerable through OpenWPM database instances.
 
 Interested on collaborating on OpenWPM? See the next section outlining a development roadmap for the project 
 
