@@ -1,5 +1,9 @@
 [Go To Wiki Home](https://github.com/citp/OpenWPM/wiki)
 
+## !!Warning!!
+
+This section is out of date and needs an update. See [Platform Demo](https://github.com/citp/OpenWPM/wiki/Platform-Demo) for a more up-to-date description of how to use the `TaskManager`.
+
 ## Overview
 
 The user-facing component of the OpenWPM platform is the Task Manager. The Task Manager oversees multiple browser instances and passes them commands. The Task Manager also ensures that crawls continue despite browser crashes for freezes. In particular, it checks whether a given browser fails to complete a command within a given timeout (or has died) and kills/restarts this browser as necessary.
