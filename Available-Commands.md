@@ -1,12 +1,14 @@
 There are a number of commands that can be sent to the TaskManager.
 
 # CommandSequence API
-The TaskManager also has a method manager.execute_command_sequence(), which accepts a CommandSequence object. The CommandSequence object allows you to concatenate multiple commands together to be executed by one browser in a single logical "site visit." For example:
+The TaskManager has a method `manager.execute_command_sequence()`, which accepts a `CommandSequence` object. The CommandSequence object allows you to concatenate multiple commands together to be executed by one browser in a single logical "site visit." For example:
 
+```python
 cs = CommandSequence(url='http://www.example.com', reset=False) # Top level site to visit
 cs.get() # Visit the page
 cs.dump_flash_cookies() # Record flash cookies from site visit
 manager.execute_command_sequence(cs)
+```
 
 The available commands of a CommandSequence are:
 
