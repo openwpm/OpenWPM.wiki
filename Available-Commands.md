@@ -18,12 +18,17 @@ Using `cs.get(sleep, timeout)` will execute a visit to the CommandSequence's `ur
 ## browse
 Using `cs.browse(num_links, sleep, timeout)` will load `URL` in a tab as `cs.get()` would. Once loaded, the browser will visit `num_links`, returning back to the homepage after each link. All links selected will be from the same hostname as `URL`. This may require a longer timeout, especially when used with [bot detection mitigation](https://github.com/citp/OpenWPM/wiki/Advanced-Features/). 
 
+## save_screenshot
+`cs.save_screenshot(screenshot_name, timeout)` will take a screenshot of the current page and save it to [data_directory]/screenshots/screenshot_name.png.
+
+## dump_page_source
+`cs.dump_page_source(dump_name, timeout)` will dump the html of the current rendered page to a file in [data_directory]/sources/dump_name.html.
+
 ## dump_flash_cookies
-Calling `cs.dump_flash_cookies(timeout)` will read from flash storage and save any changes to the state since the URL of the CommandSequence was first retrieved (via 'get' or 'browse').
+Calling `cs.dump_flash_cookies(timeout)` will read from flash storage and save any changes to the state since the URL of the CommandSequence was first retrieved (via 'get' or 'browse'). Note that this command closes the tab, so all commands that rely on the page existing should be done before this.
 
 ## dump_profile_cookies
-Calling `cs.dump_profile_cookies(timeout)` will read from the browser's cookie store and save any changes to the state since the URL of the CommandSequence was first retrieved (via 'get' or 'browse').
-
+Calling `cs.dump_profile_cookies(timeout)` will read from the browser's cookie store and save any changes to the state since the URL of the CommandSequence was first retrieved (via 'get' or 'browse'). Note that this command closes the tab, so all commands that rely on the page existing should be done before this.
 
 ## dump_profile
 Calling `cs.dump_profile(dump_folder, closer_webdriver=False, compress, timeout)` saves the browsers local state as a gzipped tar into `dump_folder`. If `close_webdriver` is set to `True`, the manager will close the webdriver so all browser data syncs to disk before copying. You will likely want to use with command with `close_webdriver = True` when saving that state at the end of a crawl.
