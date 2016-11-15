@@ -40,6 +40,48 @@ Calling `cs.dump_profile_cookies(timeout)` will read from the browser's cookie s
 Calling `cs.dump_profile(dump_folder, closer_webdriver=False, compress, timeout)` saves the browsers local state as a gzipped tar into `dump_folder`. If `close_webdriver` is set to `True`, the manager will close the webdriver so all browser data syncs to disk before copying. You will likely want to use with command with `close_webdriver = True` when saving that state at the end of a crawl.
 
 
+## run_custom_function
+
+Support for running custom functions was added in [#104](https://github.com/citp/OpenWPM/pull/104), and allows a user of the platform to define and run a custom command without having to go through the procedure of [adding a new command into the platform](https://github.com/citp/OpenWPM/wiki/Platform-Demo#adding-a-new-command). The `CommandSequence::run_custom_function` command is intended for one-off commands that are unlikely to be re-used between crawl scripts. In particular, it's useful for writing platform tests where the test script needs to take a specific action that wouldn't normally be taken during a crawl (and thus that we wouldn't want to have a command for in the platform).
+
+To use `run_custom_function` you must first define a new function adhering to the following API:
+
+```python
+def my_custom_function(arg1, arg2, ..., argn, **kwargs):
+    driver = kwargs['driver']
+    ...
+```
+
+where `my_custom_function` is the function handle, `arg1` to `argn` are positional arguments you'd like to pass to the function, and `**kwargs` is a keyword argument that will be populated by the platform with internal state. When `my_custom_function` is called by the platform `**kwargs` will be populated with the following arguments which can be accessed and used within your custom function:
+* `kwargs['command']` -- the command tuple submitted by the task manager to the browser manager
+* `kwargs['driver']` -- the webdriver instance for that browser
+* `kwargs['proxy_queue']` -- the queue used to send commands to the proxy
+* `kwargs['extension_socket']` -- the socket information for sending commands to the extension
+* `kwargs['browser_settings']` -- the (platform defined) browser settings dictionary
+* `kwargs['browser_params']` -- the (user defined) browser configuration parameter dictionary
+* `kwargs['manager_params']` -- the (user defined) manager configuration parameter dictionary
+
+Second, you must call your custom function from within a command sequence, for example:
+
+```python
+from OpenWPM.automation import TaskManager, CommandSequence
+
+def my_custom_function(arg1, arg2, ..., argn, **kwargs):
+    driver = kwargs['driver']
+    ...
+    return
+
+URL = 'http://example.com'
+manager = TaskManager.TaskManager(manager_params, browser_params)
+cs = CommandSequence.CommandSequence(URL)
+cs.get(sleep=10, timeout=60)
+cs.run_custom_function(my_custom_function, (arg1, arg2, ..., argn))
+manager.execute_command_sequence(cs)
+manager.close()
+```
+
+where the command sequence is passed the function handle and the positional arguments you want to pass to the command. You can find an example in the [platform tests for the command](https://github.com/citp/OpenWPM/blob/master/test/test_custom_function_command.py).
+
 # Simple API (deprecated)
 
 ## get
