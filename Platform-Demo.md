@@ -110,7 +110,7 @@ site = 'http://www.example.com'
 
 command_sequence = CommandSequence.CommandSequence(site)
 command_sequence.get(sleep=10)
-command_sequence.jiggle_mouse(number_jiggles=10)
+command_sequence.jiggle_mouse(10)
 command_sequence.extract_links()
 
 manager.execute_command_sequence(command_sequence, index='**')
