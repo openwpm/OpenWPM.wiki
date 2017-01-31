@@ -2,7 +2,7 @@
 
 ## What is OpenWPM?
 
-Web Privacy Measurement is the observation of websites and services to detect, characterize and quantify privacy-impacting behaviors. Applications of Web Privacy Measurement include the detection of price discrimination, targeted news articles and new forms of browser fingerprinting. Although originally focused solely on privacy violations, WPM now encompasses measuring security violations on the web as well.
+Web Privacy Measurement is the observation of websites and serves to detect, characterize and quantify privacy-impacting behaviors. Applications of Web Privacy Measurement include the detection of price discrimination, targeted news articles and new forms of browser fingerprinting. Although originally focused solely on privacy violations, WPM now encompasses measuring security violations on the web as well.
 
 For these studies to be truly large-scale and repeatable, creating an automated measurement platform is necessary. At least within the academic literature, measurement infrastructures in the field of WPM have been largely one-off and do not comprehensively address the engineering challenges within this realm. 
 
@@ -19,21 +19,17 @@ Our primary technical contributions thus far are as follows:
 * Browser crash recovery with full profile support
 * Ability to set per-browser properties e.g. screen size, extensions, user-agent string
 * Javascript emulation of mouse movement and scrolling
-* Per-browser proxy support with full HTTP request/response logging
+* Per-browser HTTP request/response logging
 * Scanning of Flash Storage and HTTP Cookie Storage after each page visit (extending to other storage locations is possible)
 * Loading and saving of browser profiles for multi-crawl studies
 * Full command logging
 * Aggregation of measurement data centrally from all browsers
-* A browser extension interface for aggregation of data from browser extensions
 
-## Tutorial
+## Getting started
 
-We provide a detailed overview of web measurement platform which should assist developers in expanding and building on top of the current infrastructure. For a quick demo of the infrastructure, you can skip to the [Platform Demo](https://github.com/citp/OpenWPM/wiki/Platform-Demo) page.
+This wiki provides information on the platform architecture, information on platform set-up, and demo of how to both run and customize the platform.
 
 * [Setting up OpenWPM](https://github.com/citp/OpenWPM/wiki/Setting-Up-OpenWPM)
-* [Task Manager Overview](https://github.com/citp/OpenWPM/wiki/Task-Manager)
-* [Browser Managers Overview](https://github.com/citp/OpenWPM/wiki/Browser-Managers)
-* [Data Aggregator Overview](https://github.com/citp/OpenWPM/wiki/Data-Aggregator)
-* [Advanced Features](https://github.com/citp/OpenWPM/wiki/Advanced-Features)
+* [Available Commands](https://github.com/citp/OpenWPM/wiki/Available-Commands)
+* [Platform Architecture](https://github.com/citp/OpenWPM/wiki/Platform-Architecture)
 * [Platform Demo](https://github.com/citp/OpenWPM/wiki/Platform-Demo)
-* [Future Work](https://github.com/citp/OpenWPM/wiki/Future-Work)
