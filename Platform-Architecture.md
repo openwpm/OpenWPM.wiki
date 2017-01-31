@@ -1,6 +1,6 @@
 [Go To Wiki Home](https://github.com/citp/OpenWPM/wiki)
 
-## !!Warning!!
+# !!Warning!!
 
 As of January 31st, 2017 this section is out of date and needs a fairly major rewrite.
 
