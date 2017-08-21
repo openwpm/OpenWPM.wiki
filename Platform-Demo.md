@@ -44,7 +44,7 @@ for site in sites:
     command_sequence = CommandSequence.CommandSequence(site)
     command_sequence.get(sleep=0, timeout=60)
     command_sequence.dump_profile_cookies(120)
-manager.execute_command_sequence(command_sequence, index='**') # ** = synchronized browsers
+    manager.execute_command_sequence(command_sequence, index='**') # ** = synchronized browsers
 
 # Shuts down the browsers and waits for the data to finish logging
 manager.close()
