@@ -21,4 +21,5 @@ loading_href | The URL of the document from which this request is loading. I.e. 
 req_call_stack | JS call stack that triggered the request (if triggered in javascript)
 content_policy_type | An integer identifier for the HTML tag that resulted in this request. See [nsIContentPolicyBase.idl](http://searchfox.org/mozilla-central/source/dom/base/nsIContentPolicyBase.idl) for a description of the types.
 post_body | The body content of the POST, if it exists.
+channel_id | A unique ID which identifies an HTTP channel. It can be used to link data across the `http_requests`, `http_responses`, and `http_redirects` tables. Although this ID should be globally unique, we recommend using both the `channel_id` and `visit_id` when linking rows across tables.
 time_stamp | Time stamp indicating when the request occurred. 
