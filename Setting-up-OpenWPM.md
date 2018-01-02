@@ -1,18 +1,4 @@
 [Go To Wiki Home](https://github.com/citp/OpenWPM/wiki)
-
-## Virtual Machines
-
-OpenWPM is developed and deployed almost exclusively on Ubuntu machines. As such, we provide both an Ubuntu 14.04 64-bit VM option as well as instructions for a manual install on your personal machine.
-
-### VirtualBox 
-Image: [OpenWPM-Demo-v0.6.0.ova](https://webtransparency.cs.princeton.edu/openwpm/OpenWPM-Demo-v0.6.0.ova)
-
-User: `openwpm`
-
-Password: `openwpm`
-
-Instructions for import are available [here](http://www.virtualbox.org/manual/ch01.html#ovf)
-
 ## Manual Installation and Dependencies
 
 Currently, OpenWPM has primarily been written and tested on Ubuntu machines. The following sets of commands should enable it to run on a clean install of Ubuntu.
