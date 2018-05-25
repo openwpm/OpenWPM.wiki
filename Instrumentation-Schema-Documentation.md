@@ -19,7 +19,7 @@ triggering_origin | The origin of the `triggeringPrincipal` for this request. Th
 loading_origin | The origin of the `loadingPrincipal` for this request. The `loadingPrincipal` is defined in [this IDL](http://searchfox.org/mozilla-central/rev/5dadcbe55b4ddd1e448c06c77390ff6483aa009b/netwerk/base/nsILoadInfo.idl#204-236)
 loading_href | The URL of the document from which this request is loading. I.e. the tab's URL if loading in the main context of the iframe document's URL if loading in an iframe.
 req_call_stack | JS call stack that triggered the request (if triggered in javascript)
-content_policy_type | An integer identifier for the HTML tag that resulted in this request. See [nsIContentPolicyBase.idl](http://searchfox.org/mozilla-central/source/dom/base/nsIContentPolicyBase.idl) for a description of the types.
+content_policy_type | An integer identifier for the HTML tag that resulted in this request. See [nsIContentPolicy.idl](https://searchfox.org/mozilla-central/source/dom/base/nsIContentPolicy.idl) for a description of the types.
 post_body | The body content of the POST, if it exists.
 channel_id | A unique ID which identifies an HTTP channel. It can be used to link data across the `http_requests`, `http_responses`, and `http_redirects` tables. Although this ID should be globally unique, we recommend using both the `channel_id` and `visit_id` when linking rows across tables.
 time_stamp | Time stamp indicating when the request occurred. 
