@@ -1,9 +1,9 @@
 This document is designed to help developers and interested research parties to experiment with OpenWPM code customizations directly on their Mac workstations. The guide is not relevant unless you plan to actually modify some of the OpenWPM source code.
 
 Date/relevance: This document was originally written and tested 2019-04-18, just after the release of OpenWPM [v0.9.0](https://github.com/mozilla/OpenWPM/blob/a7f8071de34feb5095b9bbf3f284da7f57f3c1af/CHANGELOG#L7), using a fork of the master branch (where development of v0.10.0 is performed) at the time. 
-OSX: Mojave 10.14.4
-XCode: 10.2
-Python: Python 3.7 via Anaconda + venv
+* OSX: Mojave 10.14.4
+* XCode: 10.2
+* Python: Python 3.7 via Anaconda + venv
 
 ## Before you begin
 
