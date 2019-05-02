@@ -36,6 +36,7 @@ cd OpenWPM
 
 ```
 ./install-mac-dev.sh
+source venv/bin/activate
 ```
 
 3. Set the FIREFOX_BINARY environment variable to point to the Unbranded Firefox Release installation that `./install-mac-dev.sh` prepared: 
