@@ -33,9 +33,6 @@ The`links_found` table has two columns, `found_on` and `location`. `location` is
 ## dump_flash_cookies
 Calling `cs.dump_flash_cookies(timeout)` will read from flash storage and save any changes to the state since the URL of the CommandSequence was first retrieved (via 'get' or 'browse'). **NOTE**: this command closes the tab, so all commands that rely on the page existing should be done before this.
 
-## dump_profile_cookies
-Calling `cs.dump_profile_cookies(timeout)` will read from the browser's cookie store and save any changes to the state since the URL of the CommandSequence was first retrieved (via 'get' or 'browse'). **NOTE**: this command closes the tab, so all commands that rely on the page existing should be done before this.
-
 ## dump_profile
 Calling `cs.dump_profile(dump_folder, closer_webdriver=False, compress, timeout)` saves the browsers local state as a gzipped tar into `dump_folder`. If `close_webdriver` is set to `True`, the manager will close the webdriver so all browser data syncs to disk before copying. You will likely want to use with command with `close_webdriver = True` when saving that state at the end of a crawl.
 
