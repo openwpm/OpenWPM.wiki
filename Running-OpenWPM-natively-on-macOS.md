@@ -39,19 +39,13 @@ cd OpenWPM
 source venv/bin/activate
 ```
 
-3. Set the FIREFOX_BINARY environment variable to point to the Unbranded Firefox Release installation that `./install-mac-dev.sh` prepared: 
-
-```
-export FIREFOX_BINARY="$(PWD)/Nightly.app/Contents/MacOS/firefox-bin"
-```
-
-4. Run a sample crawl:
+3. Run a sample crawl:
 
 ```
 python demo.py
 ```
 
-5. Open the results of the sample crawl:
+4. Open the results of the sample crawl:
 
 ```
 open ~/Desktop/crawl-data.sqlite
@@ -73,7 +67,6 @@ After having set up the requirements as per above, all that is necessary to run 
 ```
 cd OpenWPM
 source venv/bin/activate
-export FIREFOX_BINARY="$(PWD)/Nightly.app/Contents/MacOS/firefox-bin"
 python demo.py
 ```
 
