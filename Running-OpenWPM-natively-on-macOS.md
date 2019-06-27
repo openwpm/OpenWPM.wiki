@@ -25,10 +25,10 @@ Advantages of running OpenWPM natively on your Mac includes:
 
 This example will set you up with running a custom fork/branch of OpenWPM with some locally applied code customizations:
 
-1. Check out your custom fork/branch of OpenWPM (change as necessary)
+1. Check out OpenWPM
 
 ```
-git clone git@github.com:motin/OpenWPM.git -b updated-install-mac-dev
+git clone https://github.com/mozilla/OpenWPM.git
 cd OpenWPM
 ```
 
