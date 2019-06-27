@@ -23,8 +23,6 @@ Advantages of running OpenWPM natively on your Mac includes:
 
 ## Getting started - running OpenWPM natively on your Mac
 
-This example will set you up with running a custom fork/branch of OpenWPM with some locally applied code customizations:
-
 1. Check out OpenWPM
 
 ```
