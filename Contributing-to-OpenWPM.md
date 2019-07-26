@@ -10,8 +10,8 @@ This shows up in Travis as `The command "flake8" failed and exited with 1 during
 
 You can use a combination of `isort` and `autopep8` to fix errors automatically in-place before you submit your PR:
 
-* `python -m isort -rc .`
-* `python -m autopep8 -r --in-place .`
+* `python -m isort -rc --skip venv .`
+* `python -m autopep8 -r --in-place --exclude venv .`
 
 (The latter requires that the development dependencies are installed.)
 
