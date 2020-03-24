@@ -11,8 +11,6 @@ method | HTTP method
 referrer | HTTP `Referer` header URL
 headers | JSON stringified HTTP header
 is_XHR | `True` if the request is an XHR
-is_frame_load | `True` if the request is for an iframe document
-is_full_page | `True` if the request is for a top-level (i.e. tab) document
 is_third_party_channel | `True` if the URL being requested is third-party to the window requesting it. See [the IDL defintion](http://searchfox.org/mozilla-central/rev/5dadcbe55b4ddd1e448c06c77390ff6483aa009b/netwerk/base/mozIThirdPartyUtil.idl#80-124)
 is_third_party_window | `True` if the window responsible for the request is third-party. See [the IDL defintion](http://searchfox.org/mozilla-central/rev/5dadcbe55b4ddd1e448c06c77390ff6483aa009b/netwerk/base/mozIThirdPartyUtil.idl#40-78)
 triggering_origin | The origin of the `triggeringPrincipal` for this request. The `triggeringPrincipal` is defined in [this IDL](http://searchfox.org/mozilla-central/rev/5dadcbe55b4ddd1e448c06c77390ff6483aa009b/netwerk/base/nsILoadInfo.idl#244-277)
