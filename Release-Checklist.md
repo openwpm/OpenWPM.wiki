@@ -17,5 +17,3 @@ We aim to release a new version of OpenWPM with each new Firefox release (~1 rel
     3. In the description:
         1. Include the text `Updates OpenWPM to Firefox X` if this release is also a new FF version.
         2. Include a link to the CHANGELOG, e.g. `See the [CHANGELOG]() for details.`.
-
-We will eventually add `new npm module release` to these steps for the webext-instrumentation module. 
