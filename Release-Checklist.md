@@ -9,7 +9,7 @@ We aim to release a new version of OpenWPM with each new Firefox release (~1 rel
     2. Run `npm update` in `automation/Extension/webext-instrumentation`.
 3. Update python and system dependencies by following the ["managing requirements" instructions](https://github.com/mozilla/OpenWPM#managing-requirements).
 4. Increment the version number in [VERSION](https://github.com/mozilla/OpenWPM/blob/master/VERSION)
-5. Add a summary of changes since the last version to [CHANGELOG](https://github.com/mozilla/OpenWPM/blob/master/CHANGELOG)
+5. Add a summary of changes since the last version to [CHANGELOG](https://github.com/mozilla/OpenWPM/blob/master/CHANGELOG.md)
 6. Squash and merge the release PR to master.
 7. Publish a new release from https://github.com/mozilla/OpenWPM/releases:
     1. Click "Draft a new release".
