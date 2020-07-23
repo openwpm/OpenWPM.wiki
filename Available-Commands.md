@@ -21,12 +21,6 @@ Using `cs.browse(num_links, sleep, timeout)` will load `URL` in a tab as `cs.get
 ## save_screenshot
 `cs.save_screenshot(screenshot_name, timeout)` will take a screenshot of the current page and save it to [data_directory]/screenshots/screenshot_name.png.
 
-## extract_links
-
-Calling `cs.extract_links(timeout)` will extract the links from `<a>` tags on the current page and save them to the `links_found` table. This can be used to find all the links on a page navigated to using [get](#get).  
-
-The`links_found` table has two columns, `found_on` and `location`. `location` is a link that was found on the page stored in the `found_on` column. The`links_found` table will only exist if `extract_links` was called.
-
 ## dump_page_source
 `cs.dump_page_source(dump_name, timeout)` will dump the html of the current rendered page to a file in [data_directory]/sources/dump_name.html.
 
